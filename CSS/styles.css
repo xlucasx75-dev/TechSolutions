@@ -74,8 +74,8 @@ nav {
     background-color: #3498db;
     border: none;
     border-radius: 10px;
-    width: 150px;
-    height: 50px;
+    width: 160px;
+    height: 55px;
     padding: 8px 10px;
     box-sizing: border-box;
     cursor: pointer;
@@ -88,5 +88,87 @@ nav {
 
 .section-index-a {
     background-position: center;
+    margin: 0;
+    width: 100%;
 }
 
+.section-index-a img {
+    display: block;
+    height: auto;
+}
+
+a {
+    text-decoration: none;
+}
+
+.login-title {
+    margin-left: 10px;
+}
+
+.formulaire {
+    margin-left: 33%;
+    margin-top: 100px;
+    box-sizing: border-box;
+    max-width: 550px;
+    padding: 24px;
+    border: 1px solid #cbd1d7;
+    border-radius: 10px;
+    background-color: white;
+}
+
+.formulaire-label {
+    color: #555;
+    font-size: 20px;
+}
+
+.formulaire-input {
+    box-sizing: border-box;
+    width: 80%;
+    max-width: 400px;
+    height: 42px;
+    border: 3px solid #cbd1d7;
+    border-radius: 5px;
+}
+
+.formulaire-button {
+    width: 150px;
+    height: 45px;
+    border: 3px;
+    border-radius: 5px;
+    background-color: #3498db;
+    color: white;
+    cursor: pointer;
+}
+
+.background {
+    background-color: #3498db;
+}
+
+.margin {
+    margin-top: 30px;
+}
+
+.margin-u {
+    margin-top: 20px;
+}
+
+.pied-login {
+    padding-bottom: 185px;
+}
+
+.pied-espace {
+    padding-bottom: 327px;
+}
+
+.pied-espace2 {
+    padding-bottom: 200px;
+}
+
+.pied-espace3 {
+    padding-bottom: 325px;
+}
+
+.bouton-supprimer {
+  background-color: #b03a2e;
+  padding: 5px 12px;
+}

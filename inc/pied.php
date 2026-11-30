@@ -1,0 +1,1 @@
+<p style="text-align: center; background-color: #A9DCF5; padding: 15px; margin: 0;" id="pied"><?php echo $entreprise . " - " . $ville . " - " . $telephone . " - " . date("Y") ?></p>
