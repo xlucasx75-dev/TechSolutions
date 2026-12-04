@@ -84,19 +84,6 @@ nav {
     font-size: 16px;
 }
 
-/* Index.html */
-
-.section-index-a {
-    background-position: center;
-    margin: 0;
-    width: 100%;
-}
-
-.section-index-a img {
-    display: block;
-    height: auto;
-}
-
 a {
     text-decoration: none;
 }
@@ -161,14 +148,194 @@ a {
 }
 
 .pied-espace2 {
-    padding-bottom: 200px;
+    padding-bottom: 180px;
 }
 
 .pied-espace3 {
     padding-bottom: 325px;
 }
 
+.pied-espace4 {
+    padding-bottom: 135px;
+}
+
+.pied-espace5 {
+    padding-bottom: 576px;
+}
+
 .bouton-supprimer {
   background-color: #b03a2e;
   padding: 5px 12px;
+}
+
+#panneau-suppression {
+  border: 0;
+  border-radius: 8px;
+  max-width: 420px;
+  padding: 24px;
+}
+
+#panneau-suppression::backdrop {
+  background-color: rgb(0 0 0 / 50%);
+}
+
+#panneau-suppression button {
+  cursor: pointer;
+  margin-right: 8px;
+  padding: 8px 12px;
+}
+
+/* ===== ACCUEIL ===== */
+.bloc {
+    max-width: 1100px;
+    margin-left: 50px;
+    padding: 70px 20px;
+}
+
+.background h1,
+.background h2 {
+    color: white;
+}
+
+/* Dernières actualités : 3 cartes de même taille sur toute la largeur */
+.bloc-large {
+    max-width: none;
+    margin-right: 50px;
+}
+
+.cartes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.carte {
+    background-color: white;
+    padding: 25px;
+    border: 1px solid #cbd1d7;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.carte p {
+    color: #555;
+}
+
+.bouton {
+    display: inline-block;
+    background-color: white;
+    color: #1a5f8f;
+    border: 2px solid #cbd1d7;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: bold;
+    margin: 10px 10px 0 0;
+}
+
+.h1 {
+    font-size: 45px;
+}
+
+.h2 {
+    font-size: 30px;
+}
+
+.cartes-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.formulaire-texte {
+    height: 120px;
+}
+
+.formulaire-large .formulaire-input {
+    width: 100%;
+    max-width: none;
+}
+
+/* PAGE DE CONNEXION */
+.formulaire h1 {
+    color: black;
+}
+
+.choix a {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 2px solid #3498db;
+    border-radius: 10px;
+    color: black;
+    margin-right: 8px;
+}
+
+.choix a.actif {
+    background-color: #3498db;
+    color: white;
+}
+
+.erreur {
+    background-color: #fdecea;
+    color: #8a2a20;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.succes {
+    background-color: #e6f6ea;
+    color: #1e6b35;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+/* ESPACE SALARIÉ */
+.badge {
+    display: inline-block;
+    background-color: #10293d;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.tuile {
+    color: black;
+}
+
+.tuile:hover {
+    border-color: #3498db;
+}
+
+/* GÉRER LES UTILISATEURS */
+.tableau {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tableau th {
+    text-align: left;
+    background-color: #f2f8fc;
+    padding: 12px;
+}
+
+.tableau td {
+    padding: 12px;
+    border-bottom: 1px solid #cbd1d7;
+}
+
+.bouton-supprimer {
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Page courte : le pied de page reste en bas de l'écran */
+.page-courte {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.page-courte .remplir {
+    flex: 1;
 }

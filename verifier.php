@@ -1,7 +1,12 @@
 <?php
 session_start();
-include "inc/infos.php";
 require "inc/bdd.php";
+
+// 0. Si on arrive ici sans passer par le formulaire, retour à la connexion
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    header("Location: login.php");
+    exit;
+}
 
 // 1. Récupérer ce que la personne a tapé dans le formulaire
 $identifiant = $_POST["identifiant"];
@@ -22,21 +27,7 @@ if ($utilisateur && password_verify($motdepasse, $utilisateur["mot_de_passe"])) 
     header("Location: espace.php");
     exit;
 }
-?>
-<!DOCTYPE html>
-<html lang="fr">
-  <head>
-    <meta charset="utf-8">
-    <title>TechSolutions</title>
-    <link rel="stylesheet" href="css/style.css">
-  </head>
-  <body>
-    <?php include "inc/menu.php"; ?>
 
-    <h1>Espace salariés</h1>
-    <p class="erreur">Identifiant ou mot de passe incorrect.</p>
-    <p><a href="login.php">Réessayer</a></p>
-
-    <?php include "inc/pied.php"; ?>
-  </body>
-</html>
+// 4. Sinon : retour sur la page de connexion avec le message d'erreur
+header("Location: login.php?erreur=1");
+exit;
