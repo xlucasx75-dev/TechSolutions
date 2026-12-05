@@ -1,6 +1,12 @@
 <?php
 session_start();
 
+// Un client connecté n'a rien à faire ici : retour à son espace client
+if (isset($_SESSION["client_id"]) && !isset($_SESSION["id"])) {
+    header("Location: espace-client.php");
+    exit;
+}
+
 // Page réservée aux personnes connectées...
 if (!isset($_SESSION["id"])) {
     header("Location: login.php");

@@ -1,6 +1,12 @@
 <?php
 session_start();
 
+// Un client connecté n'a rien à faire ici : retour à son espace client
+if (isset($_SESSION["client_id"]) && !isset($_SESSION["id"])) {
+    header("Location: espace-client.php");
+    exit;
+}
+
 // Page réservée aux personnes connectées...
 if (!isset($_SESSION["id"])) {
     header("Location: login.php");
@@ -15,8 +21,8 @@ if ($_SESSION["role"] != "admin") {
 include "inc/infos.php";
 require "inc/bdd.php";
 
-// Liste : admins d'abord, puis par service, puis par nom
-$requete = $pdo->query("SELECT id, prenom, nom, service, role FROM utilisateurs ORDER BY role = 'admin' DESC, service, nom");
+// Même ordre que dans À propos : admin, puis personne avec un poste, puis Direction, puis services A -> Z, puis nom
+$requete = $pdo->query("SELECT id, prenom, nom, service, role FROM utilisateurs ORDER BY CASE WHEN role = 'admin' THEN 1 WHEN poste IS NOT NULL THEN 2 WHEN service = 'Direction' THEN 3 ELSE 4 END, service, nom");
 $utilisateurs = $requete->fetchAll();
 
 // Chiffres pour les 3 cartes du haut

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : ven. 04 déc. 2026 à 18:57
+-- Généré le : sam. 05 déc. 2026 à 11:56
 -- Version du serveur : 10.11.16-MariaDB
 -- Version de PHP : 8.5.12
 
@@ -62,17 +62,15 @@ CREATE TABLE `clients` (
   `nom` varchar(50) NOT NULL,
   `entreprise` tinyint(1) NOT NULL DEFAULT 0,
   `entreprise_nom` varchar(100) DEFAULT NULL,
+  `entreprise_nom_commercial` varchar(100) DEFAULT NULL,
+  `entreprise_siren` varchar(9) DEFAULT NULL,
   `entreprise_siret` varchar(14) DEFAULT NULL,
+  `entreprise_forme` varchar(50) DEFAULT NULL,
+  `entreprise_activite` varchar(100) DEFAULT NULL,
   `entreprise_adresse` varchar(200) DEFAULT NULL,
+  `entreprise_description` text DEFAULT NULL,
   `entreprise_numero` varchar(10) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Déchargement des données de la table `clients`
---
-
-INSERT INTO `clients` (`id`, `email`, `mot_de_passe`, `prenom`, `nom`, `entreprise`, `entreprise_nom`, `entreprise_siret`, `entreprise_adresse`, `entreprise_numero`) VALUES
-(1, 'lucas.dales19270@gmail.com', '$2y$10$dZ5aXQaXyxpGjr52doOGaOxCJ5pKztHGeg4RjR2ljsDs8Fo.OmAl2', 'Lucas', 'Dales', 0, NULL, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -205,7 +203,7 @@ ALTER TABLE `actualites`
 -- AUTO_INCREMENT pour la table `clients`
 --
 ALTER TABLE `clients`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT pour la table `messages`

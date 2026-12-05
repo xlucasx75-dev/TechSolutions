@@ -56,6 +56,7 @@ if (isset($_GET["type"]) && $_GET["type"] === "client") {
                         </p>
                         <button class="formulaire-button" type="submit">Se connecter</button>
                     </form>
+                    <p>Pas encore de compte ? <a href="inscription.php">Créer un compte client</a></p>
                 <?php } ?>
             </div>
 

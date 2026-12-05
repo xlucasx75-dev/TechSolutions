@@ -1,6 +1,12 @@
 <?php
 session_start();
 
+// Un client connecté n'a rien à faire ici : retour à son espace client
+if (isset($_SESSION["client_id"]) && !isset($_SESSION["id"])) {
+    header("Location: espace-client.php");
+    exit;
+}
+
 // Seul l'administrateur peut supprimer un compte : la page se protège elle-même
 if (!isset($_SESSION["id"])) {
     header("Location: login.php");

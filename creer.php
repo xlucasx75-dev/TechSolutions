@@ -1,6 +1,12 @@
 <?php
 session_start();
 
+// Un client connecté n'a rien à faire ici : retour à son espace client
+if (isset($_SESSION["client_id"]) && !isset($_SESSION["id"])) {
+    header("Location: espace-client.php");
+    exit;
+}
+
 // Seul l'administrateur peut créer un compte : la page se protège elle-même
 if (!isset($_SESSION["id"])) {
     header("Location: login.php");
@@ -33,12 +39,10 @@ if ($poste === "") {
     $poste = null;
 }
 
-// 2. Identifiant automatique : 1re lettre du prénom + nom, en minuscules, sans accents ni espaces
-$accents = ["é" => "e", "è" => "e", "ê" => "e", "ë" => "e", "à" => "a", "â" => "a", "î" => "i", "ï" => "i", "ô" => "o", "ù" => "u", "û" => "u", "ç" => "c",
-            "É" => "e", "È" => "e", "Ê" => "e", "À" => "a", "Î" => "i", "Ô" => "o", "Ç" => "c", " " => "", "-" => "", "'" => ""];
-$identifiant = strtolower(strtr(mb_substr($prenom, 0, 1) . $nom, $accents));
+// Identifiant tel que saisi dans le formulaire
+$identifiant = trim($_POST["identifiant"]);
 
-// 3. Cet identifiant est-il déjà pris ?
+// 2. Cet identifiant est-il déjà pris ?
 $requete = $pdo->prepare("SELECT id FROM utilisateurs WHERE identifiant = ?");
 $requete->execute([$identifiant]);
 
@@ -47,7 +51,7 @@ if ($requete->fetch()) {
     exit;
 }
 
-// 4. Il est libre : on range le compte, avec l'empreinte du mot de passe, et on revient à la liste
+// 3. Il est libre : on range le compte, avec l'empreinte du mot de passe, et on revient à la liste
 $empreinte = password_hash($motdepasse, PASSWORD_DEFAULT);
 $requete = $pdo->prepare("INSERT INTO utilisateurs (identifiant, mot_de_passe, prenom, nom, service, poste, role) VALUES (?, ?, ?, ?, ?, ?, ?)");
 $requete->execute([$identifiant, $empreinte, $prenom, $nom, $service, $poste, $role]);

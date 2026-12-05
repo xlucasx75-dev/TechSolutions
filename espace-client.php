@@ -43,6 +43,32 @@ if (isset($_POST["nouveau_mdp"])) {
     }
 }
 
+// Formulaire "Supprimer mon compte" : il faut le bon mot de passe
+if (isset($_POST["supprimer_mdp"])) {
+    if (!password_verify($_POST["supprimer_mdp"], $client["mot_de_passe"])) {
+        $erreur = "Mot de passe incorrect : le compte n'a pas été supprimé.";
+    } else {
+        $suppr = $pdo->prepare("DELETE FROM clients WHERE id = ?");
+        $suppr->execute([$client["id"]]);
+
+        // On déconnecte le client et on le renvoie à l'accueil
+        $_SESSION = [];
+        session_destroy();
+        header("Location: index.php");
+        exit;
+    }
+}
+
+// Formulaire "Modifier mon entreprise"
+if (isset($_POST["modifier_entreprise"])) {
+    $nomCommercial = ($_POST["entreprise_nom_commercial"] !== "") ? $_POST["entreprise_nom_commercial"] : null;
+    $description = ($_POST["entreprise_description"] !== "") ? $_POST["entreprise_description"] : null;
+
+    $maj = $pdo->prepare("UPDATE clients SET entreprise_nom = ?, entreprise_nom_commercial = ?, entreprise_siren = ?, entreprise_siret = ?, entreprise_forme = ?, entreprise_activite = ?, entreprise_numero = ?, entreprise_adresse = ?, entreprise_description = ? WHERE id = ?");
+    $maj->execute([$_POST["entreprise_nom"], $nomCommercial, $_POST["entreprise_siren"], $_POST["entreprise_siret"], $_POST["entreprise_forme"], $_POST["entreprise_activite"], $_POST["entreprise_numero"], $_POST["entreprise_adresse"], $description, $client["id"]]);
+    $message = "Les informations de votre entreprise ont été modifiées.";
+}
+
 // Relire le client pour afficher les infos à jour
 $requete->execute([$_SESSION["client_id"]]);
 $client = $requete->fetch();
@@ -79,11 +105,64 @@ $client = $requete->fetch();
                     </div>
 
                     <?php if ($client["entreprise"] == 1) { ?>
-                    <div class="carte">
+                    <div class="carte formulaire-large">
                         <h3>Mon entreprise</h3>
-                        <p><strong>Nom :</strong> <?php echo htmlspecialchars($client["entreprise_nom"]); ?></p>
+                        <?php if (isset($_GET["modifier"])) { ?>
+                        <!-- Mode modification : formulaire pré-rempli -->
+                        <form action="espace-client.php" method="post">
+                            <input type="hidden" name="modifier_entreprise" value="1">
+                            <p>
+                                <label class="formulaire-label" for="entreprise_nom">Raison sociale</label><br>
+                                <input class="formulaire-input" type="text" id="entreprise_nom" name="entreprise_nom" maxlength="100" required value="<?php echo htmlspecialchars($client["entreprise_nom"] ?? ""); ?>">
+                            </p>
+                            <p>
+                                <label class="formulaire-label" for="entreprise_nom_commercial">Nom commercial (facultatif)</label><br>
+                                <input class="formulaire-input" type="text" id="entreprise_nom_commercial" name="entreprise_nom_commercial" maxlength="100" value="<?php echo htmlspecialchars($client["entreprise_nom_commercial"] ?? ""); ?>">
+                            </p>
+                            <p>
+                                <label class="formulaire-label" for="entreprise_forme">Forme juridique</label><br>
+                                <input class="formulaire-input" type="text" id="entreprise_forme" name="entreprise_forme" maxlength="50" required value="<?php echo htmlspecialchars($client["entreprise_forme"] ?? ""); ?>">
+                            </p>
+                            <p>
+                                <label class="formulaire-label" for="entreprise_activite">Activité</label><br>
+                                <input class="formulaire-input" type="text" id="entreprise_activite" name="entreprise_activite" maxlength="100" required value="<?php echo htmlspecialchars($client["entreprise_activite"] ?? ""); ?>">
+                            </p>
+                            <p>
+                                <label class="formulaire-label" for="entreprise_siren">SIREN</label><br>
+                                <input class="formulaire-input" type="text" id="entreprise_siren" name="entreprise_siren" maxlength="9" required value="<?php echo htmlspecialchars($client["entreprise_siren"] ?? ""); ?>">
+                            </p>
+                            <p>
+                                <label class="formulaire-label" for="entreprise_siret">SIRET</label><br>
+                                <input class="formulaire-input" type="text" id="entreprise_siret" name="entreprise_siret" maxlength="14" required value="<?php echo htmlspecialchars($client["entreprise_siret"] ?? ""); ?>">
+                            </p>
+                            <p>
+                                <label class="formulaire-label" for="entreprise_numero">Numéro de téléphone</label><br>
+                                <input class="formulaire-input" type="tel" id="entreprise_numero" name="entreprise_numero" maxlength="20" required value="<?php echo htmlspecialchars($client["entreprise_numero"] ?? ""); ?>">
+                            </p>
+                            <p>
+                                <label class="formulaire-label" for="entreprise_adresse">Adresse</label><br>
+                                <input class="formulaire-input" type="text" id="entreprise_adresse" name="entreprise_adresse" maxlength="200" required value="<?php echo htmlspecialchars($client["entreprise_adresse"] ?? ""); ?>">
+                            </p>
+                            <p>
+                                <label class="formulaire-label" for="entreprise_description">Description (facultatif)</label><br>
+                                <textarea class="formulaire-input formulaire-texte" id="entreprise_description" name="entreprise_description"><?php echo htmlspecialchars($client["entreprise_description"] ?? ""); ?></textarea>
+                            </p>
+                            <button class="formulaire-button" type="submit">Enregistrer</button>
+                            <a class="bouton" href="espace-client.php">Annuler</a>
+                        </form>
+                        <?php } else { ?>
+                        <!-- Mode affichage -->
+                        <p><strong>Raison sociale :</strong> <?php echo htmlspecialchars($client["entreprise_nom"]); ?></p>
+                        <?php if ($client["entreprise_nom_commercial"]) { ?><p><strong>Nom commercial :</strong> <?php echo htmlspecialchars($client["entreprise_nom_commercial"]); ?></p><?php } ?>
+                        <p><strong>Forme juridique :</strong> <?php echo htmlspecialchars($client["entreprise_forme"]); ?></p>
+                        <p><strong>Activité :</strong> <?php echo htmlspecialchars($client["entreprise_activite"]); ?></p>
+                        <p><strong>SIREN :</strong> <?php echo htmlspecialchars($client["entreprise_siren"]); ?></p>
                         <p><strong>SIRET :</strong> <?php echo htmlspecialchars($client["entreprise_siret"]); ?></p>
+                        <p><strong>Téléphone :</strong> <?php echo htmlspecialchars($client["entreprise_numero"]); ?></p>
                         <p><strong>Adresse :</strong> <?php echo htmlspecialchars($client["entreprise_adresse"]); ?></p>
+                        <?php if ($client["entreprise_description"]) { ?><p><strong>Description :</strong> <?php echo nl2br(htmlspecialchars($client["entreprise_description"])); ?></p><?php } ?>
+                        <a class="bouton" href="espace-client.php?modifier=1">Modifier les infos</a>
+                        <?php } ?>
                     </div>
                     <?php } ?>
 
@@ -112,6 +191,18 @@ $client = $requete->fetch();
                             <button class="formulaire-button" type="submit">Modifier</button>
                         </form>
                     </div>
+                </div>
+
+                <div class="carte formulaire-large margin">
+                    <h3>Supprimer mon compte</h3>
+                    <p>Attention : la suppression est définitive.</p>
+                    <form action="espace-client.php" method="post" onsubmit="return confirm('Voulez-vous vraiment supprimer votre compte ? Cette action est définitive.');">
+                        <p>
+                            <label class="formulaire-label" for="supprimer_mdp">Mot de passe pour confirmer</label><br>
+                            <input class="formulaire-input" type="password" id="supprimer_mdp" name="supprimer_mdp" required>
+                        </p>
+                        <button class="bouton-supprimer" type="submit">Supprimer mon compte</button>
+                    </form>
                 </div>
             </div>
         </section>
