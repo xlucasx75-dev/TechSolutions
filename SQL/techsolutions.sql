@@ -7,6 +7,12 @@
 -- Version du serveur : 10.11.16-MariaDB
 -- Version de PHP : 8.5.12
 
+CREATE DATABASE IF NOT EXISTS techsolutions
+  DEFAULT CHARACTER SET utf8mb4
+  COLLATE utf8mb4_general_ci
+
+USE techsolutions;
+
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
